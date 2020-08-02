@@ -16,7 +16,7 @@ trait CanCatch[F[_]] {
 
   def catchNonFatalEither[A, B](fab: => F[Either[A, B]])(f: Throwable => A): F[Either[A, B]]
 
-  def catchNonFatalEitherT[A, B](fab: => EitherT[A, B])(f: Throwable => A): EitherT[A, B]
+  def catchNonFatalEitherT[A, B](fab: => EitherT[F, A, B])(f: Throwable => A): EitherT[F, A, B]
 }
 ```
 
