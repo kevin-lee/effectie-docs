@@ -3,6 +3,8 @@ package effectie.cats
 import cats.Id
 import cats.effect.{ContextShift, IO}
 
+import effectie.ConcurrentSupport
+
 import hedgehog._
 import hedgehog.runner._
 
