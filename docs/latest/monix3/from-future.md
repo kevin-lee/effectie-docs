@@ -56,7 +56,7 @@ implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executo
 
 import monix.execution.Scheduler.Implicits.global
 try {
-  import effectie.instances.monix3.fx._
+  import effectie.instances.monix3.fx.taskFx
   import effectie.instances.monix3.fromFuture._
   println(MyApp.baz[Task](1).runSyncUnsafe())
 } finally {

@@ -65,12 +65,12 @@ def bar[F[_]: Fx: CanHandleError](n: Int): F[Int] =
       pureOf(0)
   }
   
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
   
 println(bar[IO](1).unsafeRunSync())
 println(bar[IO](-1).unsafeRunSync())
  
-import effectie.instances.id.fx._
+import effectie.instances.id.fx.idFx
 
 println(bar[Id](1))
 println(bar[Id](-1))
@@ -109,7 +109,7 @@ object MyApp {
     implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executorService)
     
     try {
-      import effectie.instances.future.fx._
+      import effectie.instances.future.fx.futureFx
       
       println(Await.result(bar[Future](1), 1.second))
       println(Await.result(bar[Future](-1), 1.second))

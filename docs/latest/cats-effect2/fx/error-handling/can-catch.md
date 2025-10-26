@@ -78,7 +78,7 @@ CanCatch[F].catchNonFatal(fa) {
 import cats.effect._
 
 import effectie.core._
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 final case class MyException(cause: Throwable) extends RuntimeException
 
@@ -102,7 +102,7 @@ import scala.concurrent.{ExecutionContext, Future, Await}
 import scala.concurrent.duration._
 
 import effectie.core._
-import effectie.instances.future.fx._
+import effectie.instances.future.fx.futureFx
 
 implicit val executorService: ExecutorService = Executors.newWorkStealingPool(Runtime.getRuntime.availableProcessors())
 implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executorService)
@@ -132,7 +132,7 @@ Use of `Id` is not recommended as `Id` means having no `Effect`. Use it only for
 import cats._
 
 import effectie.core._
-import effectie.instances.id.fx._
+import effectie.instances.id.fx.idFx
 
 final case class MyException(cause: Throwable) extends RuntimeException
 
@@ -191,7 +191,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
     case ex => MyError.nonFatalThrowable(ex)
   }
 
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 val fa = doSomething[IO](1)
 val result = fa.unsafeRunSync()
@@ -250,7 +250,7 @@ object MyApp {
       Executors.newWorkStealingPool(Runtime.getRuntime.availableProcessors())
     implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executorService)
     
-    import effectie.instances.future.fx._
+    import effectie.instances.future.fx.futureFx
     
     try {
       val fa = doSomething[Future](1)
@@ -311,7 +311,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
     case ex => MyError.nonFatalThrowable(ex)
   }
   
-import effectie.instances.id.fx._
+import effectie.instances.id.fx.idFx
 
 val fa = doSomething[Id](1)
 fa match {
@@ -370,7 +370,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
     case ex => MyError.nonFatalThrowable(ex)
   }
   
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 val fa = doSomething[IO](-101)
 val result = fa.unsafeRunSync()
@@ -431,7 +431,7 @@ object MyApp {
       Executors.newWorkStealingPool(Runtime.getRuntime.availableProcessors())
     implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executorService)
 
-    import effectie.instances.future.fx._
+    import effectie.instances.future.fx.futureFx
     
     try {
       val fa = doSomething[Future](-101)
@@ -492,7 +492,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
     case ex => MyError.nonFatalThrowable(ex)
   }
   
-import effectie.instances.id.fx._
+import effectie.instances.id.fx.idFx
 
 val fa = doSomething[Id](-101)
 fa match {
@@ -526,7 +526,7 @@ fa match {
 import cats.effect._
 
 import effectie.core._
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 final case class MyException(cause: Throwable) extends RuntimeException
 
@@ -555,7 +555,7 @@ implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executo
 
 final case class MyException(cause: Throwable) extends RuntimeException
 
-import effectie.instances.future.fx._
+import effectie.instances.future.fx.futureFx
 
 val fa = CanCatch[Future].catchNonFatalEither(
     Future((throw new RuntimeException("Something's wrong!")): Either[Throwable, Int])
@@ -579,7 +579,7 @@ Use of `Id` is not recommended as `Id` means having no `Effect`. Use it only for
 import cats._
 
 import effectie.core._
-import effectie.instances.id.fx._
+import effectie.instances.id.fx.idFx
 
 final case class MyException(cause: Throwable) extends RuntimeException
 
@@ -647,7 +647,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
     case ex => MyError.nonFatalThrowable(ex)
   }
   
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 val fa = doSomething[IO](1)
 val result = fa.unsafeRunSync()
@@ -716,7 +716,7 @@ object MyApp {
       Executors.newWorkStealingPool(Runtime.getRuntime.availableProcessors())
     implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executorService)
 
-    import effectie.instances.future.fx._
+    import effectie.instances.future.fx.futureFx
     
     try {
       val fa = doSomething[Future](1)
@@ -787,7 +787,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
     case ex => MyError.nonFatalThrowable(ex)
   }
   
-import effectie.instances.id.fx._
+import effectie.instances.id.fx.idFx
 
 val fa = doSomething[Id](1)
 fa match {
@@ -855,7 +855,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
     case ex => MyError.nonFatalThrowable(ex)
   }
 
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 val fa = doSomething[IO](-1)
 val result = fa.unsafeRunSync()
@@ -925,7 +925,7 @@ object MyApp {
       Executors.newWorkStealingPool(Runtime.getRuntime.availableProcessors())
     implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executorService)
     
-    import effectie.instances.future.fx._
+    import effectie.instances.future.fx.futureFx
     
     try {
       val fa = doSomething[Future](-1)
@@ -996,7 +996,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
     case ex => MyError.nonFatalThrowable(ex)
   }
   
-import effectie.instances.id.fx._
+import effectie.instances.id.fx.idFx
 
 val fa = doSomething[Id](-1)
 fa match {
@@ -1033,7 +1033,7 @@ import cats.effect._
 
 import effectie.core._
 import effectie.syntax.all._
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 final case class MyException(cause: Throwable) extends RuntimeException
 
@@ -1064,7 +1064,7 @@ implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executo
 final case class MyException(cause: Throwable) extends RuntimeException
 
 import effectie.syntax.all._
-import effectie.instances.future.fx._
+import effectie.instances.future.fx.futureFx
 
 val fa = CanCatch[Future].catchNonFatalEitherT(
     EitherT(Future((throw new RuntimeException("Something's wrong!")): Either[Throwable, Int]))
@@ -1090,7 +1090,7 @@ import cats.data.EitherT
 
 import effectie.core._
 import effectie.syntax.all._
-import effectie.instances.id.fx._
+import effectie.instances.id.fx.idFx
 
 final case class MyException(cause: Throwable) extends RuntimeException
 
@@ -1162,7 +1162,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
     case ex => MyError.nonFatalThrowable(ex)
   }.value
   
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 val fa = doSomething[IO](1)
 val result = fa.unsafeRunSync()
@@ -1232,7 +1232,7 @@ object MyApp {
       Executors.newWorkStealingPool(Runtime.getRuntime.availableProcessors())
     implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executorService)
     
-    import effectie.instances.future.fx._
+    import effectie.instances.future.fx.futureFx
     
     try {
       val fa = doSomething[Future](1)
@@ -1304,7 +1304,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
     case ex => MyError.nonFatalThrowable(ex)
   }.value
 
-import effectie.instances.id.fx._
+import effectie.instances.id.fx.idFx
 
 val fa = doSomething[Id](1)
 fa match {
@@ -1373,7 +1373,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
     case ex => MyError.nonFatalThrowable(ex)
   }.value
 
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 val fa = doSomething[IO](-1)
 val result = fa.unsafeRunSync()
@@ -1445,7 +1445,7 @@ object MyApp {
       Executors.newWorkStealingPool(Runtime.getRuntime.availableProcessors())
     implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executorService)
     
-    import effectie.instances.future.fx._
+    import effectie.instances.future.fx.futureFx
     
     try {
       val fa = doSomething[Future](-1)
@@ -1518,7 +1518,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
     case ex => MyError.nonFatalThrowable(ex)
   }.value
   
-import effectie.instances.id.fx._
+import effectie.instances.id.fx.idFx
 
 val fa = doSomething[Id](-1)
 fa match {
@@ -1561,7 +1561,7 @@ import effectie.syntax.all._
 
 final case class MyException(cause: Throwable) extends RuntimeException
 
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 val fa = 
   IO(throw new RuntimeException("Something's wrong!"))
@@ -1588,7 +1588,7 @@ implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executo
 
 final case class MyException(cause: Throwable) extends RuntimeException
 
-import effectie.instances.future.fx._
+import effectie.instances.future.fx.futureFx
 
 val fa = 
     Future(throw new RuntimeException("Something's wrong!"))
@@ -1612,7 +1612,7 @@ Use of `Id` is not recommended as `Id` means having no `Effect`. Use it only for
 //import cats._
 //
 //import effectie.syntax.all._
-//import effectie.instances.id.fx._
+//import effectie.instances.id.fx.idFx
 //
 //final case class MyException(cause: Throwable) extends RuntimeException
 //
@@ -1669,7 +1669,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
       case ex => MyError.nonFatalThrowable(ex)
     }
     
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 val fa = doSomething[IO](1)
 val result = fa.unsafeRunSync()
@@ -1729,7 +1729,7 @@ object MyApp {
     implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executorService)
     
     try {
-      import effectie.instances.future.fx._
+      import effectie.instances.future.fx.futureFx
       val fa = doSomething[Future](1)
       println(fa)
       val result = Await.result(fa, 1.second)
@@ -1787,7 +1787,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
       case ex => MyError.nonFatalThrowable(ex)
     }
 
-import effectie.instances.id.fx._
+import effectie.instances.id.fx.idFx
 
 val fa = doSomething[Id](1)
 fa match {
@@ -1845,7 +1845,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
       case ex => MyError.nonFatalThrowable(ex)
     }
 
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 val fa = doSomething[IO](-101)
 val result = fa.unsafeRunSync()
@@ -1906,7 +1906,7 @@ object MyApp {
     implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executorService)
 
     try {
-      import effectie.instances.future.fx._
+      import effectie.instances.future.fx.futureFx
       
       val fa = doSomething[Future](-101)
       println(fa)
@@ -1965,7 +1965,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
       case ex => MyError.nonFatalThrowable(ex)
     }
 
-import effectie.instances.id.fx._
+import effectie.instances.id.fx.idFx
 
 val fa = doSomething[Id](-101)
 fa match {
@@ -2002,7 +2002,7 @@ import effectie.syntax.all._
 
 final case class MyException(cause: Throwable) extends RuntimeException
 
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 val fa = 
     IO((throw new RuntimeException("Something's wrong!")): Either[Throwable, Int])
@@ -2029,7 +2029,7 @@ implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executo
 
 final case class MyException(cause: Throwable) extends RuntimeException
 
-import effectie.instances.future.fx._
+import effectie.instances.future.fx.futureFx
 
 val fa = 
   Future((throw new RuntimeException("Something's wrong!")): Either[Throwable, Int])
@@ -2115,7 +2115,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
       case ex => MyError.nonFatalThrowable(ex)
     }
     
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 val fa = doSomething[IO](1)
 val result = fa.unsafeRunSync()
@@ -2184,7 +2184,7 @@ object MyApp {
     implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executorService)
 
     try {
-      import effectie.instances.future.fx._
+      import effectie.instances.future.fx.futureFx
       
       val fa = doSomething[Future](1)
       println(fa)
@@ -2253,7 +2253,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
       case ex => MyError.nonFatalThrowable(ex)
     }
 
-import effectie.instances.id.fx._
+import effectie.instances.id.fx.idFx
 
 val fa = doSomething[Id](1)
 fa match {
@@ -2320,7 +2320,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
       case ex => MyError.nonFatalThrowable(ex)
     }
 
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 val fa = doSomething[IO](-1)
 val result = fa.unsafeRunSync()
@@ -2390,7 +2390,7 @@ object MyApp {
     implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executorService)
     
     try {
-      import effectie.instances.future.fx._
+      import effectie.instances.future.fx.futureFx
       
       val fa = doSomething[Future](-1)
       println(fa)
@@ -2459,7 +2459,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
       case ex => MyError.nonFatalThrowable(ex)
     }
 
-import effectie.instances.id.fx._
+import effectie.instances.id.fx.idFx
 
 val fa = doSomething[Id](-1)
 fa match {
@@ -2498,7 +2498,7 @@ import effectie.syntax.all._
 
 final case class MyException(cause: Throwable) extends RuntimeException
 
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 val fa = 
   EitherT(IO((throw new RuntimeException("Something's wrong!")): Either[Throwable, Int]))
@@ -2527,7 +2527,7 @@ implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executo
 
 final case class MyException(cause: Throwable) extends RuntimeException
 
-import effectie.instances.future.fx._
+import effectie.instances.future.fx.futureFx
 
 val fa = 
   EitherT(Future((throw new RuntimeException("Something's wrong!")): Either[Throwable, Int]))
@@ -2555,7 +2555,7 @@ import effectie.syntax.all._
 
 final case class MyException(cause: Throwable) extends RuntimeException
 
-import effectie.instances.id.fx._
+import effectie.instances.id.fx.idFx
 
 val fa =
   EitherT((throw new RuntimeException("Something's wrong!")): Id[Either[Throwable, Int]])
@@ -2624,7 +2624,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
       case ex => MyError.nonFatalThrowable(ex)
     }.value
     
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 val fa = doSomething[IO](1)
 val result = fa.unsafeRunSync()
@@ -2695,7 +2695,7 @@ object MyApp {
     implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executorService)
     
     try {
-      import effectie.instances.future.fx._
+      import effectie.instances.future.fx.futureFx
       
       val fa = doSomething[Future](1)
       println(fa)
@@ -2766,7 +2766,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
       case ex => MyError.nonFatalThrowable(ex)
     }.value
 
-import effectie.instances.id.fx._
+import effectie.instances.id.fx.idFx
 
 val fa = doSomething[Id](1)
 fa match {
@@ -2835,7 +2835,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
       case ex => MyError.nonFatalThrowable(ex)
     }.value
     
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 
 val fa = doSomething[IO](-1)
 val result = fa.unsafeRunSync()
@@ -2907,7 +2907,7 @@ object MyApp {
     implicit val ec: ExecutionContext = ExecutionContext.fromExecutorService(executorService)
     
     try {
-      import effectie.instances.future.fx._
+      import effectie.instances.future.fx.futureFx
       val fa = doSomething[Future](-1)
       println(fa)
       val result = Await.result(fa, 1.second)
@@ -2977,7 +2977,7 @@ def doSomething[F[_]: Fx: CanCatch: Monad](
       case ex => MyError.nonFatalThrowable(ex)
     }.value
     
-import effectie.instances.id.fx._
+import effectie.instances.id.fx.idFx
 
 val fa = doSomething[Id](-1)
 fa match {

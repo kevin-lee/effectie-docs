@@ -32,7 +32,7 @@ It's usually only one place where you put the `main` method.
 
 For the instance of `Fx[F]`,
 ```scala
-import effectie.instances.ce2.fx._
+import effectie.instances.ce2.fx.ioFx
 ```
 
 ## Example
@@ -70,7 +70,7 @@ import cats.effect._
 
 object MyApp extends IOApp.Simple {
 
-  import effectie.instances.ce2.fx._
+  import effectie.instances.ce2.fx.ioFx
   
   def run: IO[Unit] = {
     for {
