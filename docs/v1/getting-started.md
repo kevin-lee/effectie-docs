@@ -12,7 +12,8 @@ import TabItem from '@theme/TabItem';
 
 [![Build Status](https://github.com/Kevin-Lee/effectie/workflows/Build-All/badge.svg)](https://github.com/Kevin-Lee/effectie/actions?workflow=Build-All)
 [![Release Status](https://github.com/Kevin-Lee/effectie/workflows/Release/badge.svg)](https://github.com/Kevin-Lee/effectie/actions?workflow=Release)
-[![Latest version](https://index.scala-lang.org/kevin-lee/effectie/latest.svg)](https://index.scala-lang.org/kevin-lee/effectie)
+[![Latest v1 version](https://img.shields.io/maven-central/v/io.kevinlee/effectie-core_2.13?versionPrefix=1
+)](https://index.scala-lang.org/kevin-lee/effectie)
 
 
 | Project | Maven Central |
