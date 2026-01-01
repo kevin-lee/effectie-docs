@@ -28,7 +28,14 @@ const websiteConfig = {
   url: 'https://effectie.kevinly.dev',
   baseUrl: '/',
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'throw',
+  markdown: {
+    mermaid: true,
+    emoji: true,
+    hooks: {
+      onBrokenMarkdownLinks: 'throw',
+      onBrokenMarkdownImages: 'throw',
+    }
+  },
   favicon: 'img/favicon.png',
   organizationName: 'kevin-lee', // Usually your GitHub org/user name.
   projectName: 'effectie', // Usually your repo name.
