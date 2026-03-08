@@ -14,19 +14,19 @@ import effectie.scalaz.Effectful._
 import effectie.scalaz._
 import effectie.scalaz.OptionTSupport._
 
-trait Something[F[_]] {
+trait Something[F[*]] {
   def foo(a: Int): F[Option[Int]]
   def bar(a: Option[Int]): F[Option[Int]]
 }
 
 object Something {
-  def apply[F[_]: Something]: Something[F] =
+  def apply[F[*]: Something]: Something[F] =
     implicitly[Something[F]]
 
-  implicit def something[F[_]: Fx: Monad]: Something[F] =
+  implicit def something[F[*]: Fx: Monad]: Something[F] =
     new SomethingF[F]
 
-  final class SomethingF[F[_]: Fx: Monad]
+  final class SomethingF[F[*]: Fx: Monad]
     extends Something[F] {
 
     def foo(a: Int): F[Option[Int]] = (for {

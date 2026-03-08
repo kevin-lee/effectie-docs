@@ -12,18 +12,18 @@ If you use Scalaz Effect and write tagless final code, and look for a generic wa
 ```scala mdoc:reset-object
 import effectie.scalaz._
 
-trait Something[F[_]] {
+trait Something[F[*]] {
   def get[A](a: => A): F[A]
 }
 
 object Something {
-  def apply[F[_]: Something]: Something[F] =
+  def apply[F[*]: Something]: Something[F] =
     implicitly[Something[F]]
 
-  implicit def something[F[_]: Fx]: Something[F] =
+  implicit def something[F[*]: Fx]: Something[F] =
     new SomethingF[F]
 
-  final class SomethingF[F[_]: Fx]
+  final class SomethingF[F[*]: Fx]
     extends Something[F] {
 
     def get[A](a: => A): F[A] =
@@ -49,18 +49,18 @@ If you're sick of repeating `Fx[F].effectOf()` and looking for more convenient w
 import effectie.scalaz.Effectful._
 import effectie.scalaz._
 
-trait Something[F[_]] {
+trait Something[F[*]] {
   def get[A](a: => A): F[A]
 }
 
 object Something {
-  def apply[F[_]: Something]: Something[F] =
+  def apply[F[*]: Something]: Something[F] =
     implicitly[Something[F]]
 
-  implicit def something[F[_]: Fx]: Something[F] =
+  implicit def something[F[*]: Fx]: Something[F] =
     new SomethingF[F]
 
-  final class SomethingF[F[_]: Fx]
+  final class SomethingF[F[*]: Fx]
     extends Something[F] {
 
     def get[A](a: => A): F[A] =

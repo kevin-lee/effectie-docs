@@ -13,19 +13,19 @@ import cats.syntax.all._
 import effectie.core._
 import effectie.core.YesNo
 
-trait Something[F[_]] {
+trait Something[F[*]] {
   def foo[A](): F[Unit]
 }
 
 object Something {
 
-  def apply[F[_]: Something]: Something[F] =
+  def apply[F[*]: Something]: Something[F] =
     implicitly[Something[F]]
 
-  implicit def something[F[_]: Fx: Monad]: Something[F] =
+  implicit def something[F[*]: Fx: Monad]: Something[F] =
     new SomethingF[F]
 
-  final class SomethingF[F[_]: Fx: Monad]
+  final class SomethingF[F[*]: Fx: Monad]
     extends Something[F] {
 
     def foo[A](): F[Unit] = for {
@@ -72,19 +72,19 @@ import effectie.core._
 import effectie.syntax.all._
 import effectie.YesNo
 
-trait Something[F[_]] {
+trait Something[F[*]] {
   def foo[A](): F[Unit]
 }
 
 object Something {
 
-  def apply[F[_]: Something]: Something[F] =
+  def apply[F[*]: Something]: Something[F] =
     implicitly[Something[F]]
 
-  implicit def something[F[_]: Fx: Monad]: Something[F] =
+  implicit def something[F[*]: Fx: Monad]: Something[F] =
     new SomethingF[F]
 
-  final class SomethingF[F[_]: Fx: Monad]
+  final class SomethingF[F[*]: Fx: Monad]
     extends Something[F] {
 
     def foo[A](): F[Unit] = for {

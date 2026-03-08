@@ -210,12 +210,12 @@ If you use Cats Effect, you may write code like this.
 import cats.syntax.all._
 import cats.effect._
 
-trait Foo[F[_]] {
+trait Foo[F[*]] {
   def foo(a: Int, b: Int): F[Int]
 }
 
 object Foo {
-  def apply[F[_] : Sync](): Foo[F] = new Foo[F] {
+  def apply[F[*] : Sync](): Foo[F] = new Foo[F] {
     def foo(a: Int, b: Int): F[Int] =
       for {
         n1 <- bar(a)
@@ -288,12 +288,12 @@ import cats.syntax.all._
 import effectie.core._
 import effectie.syntax.all._
 
-trait Foo[F[_]] {
+trait Foo[F[*]] {
   def foo(a: Int, b: Int): F[Int]
 }
 
 object Foo {
-  def apply[F[_] : Fx : Monad](): Foo[F] = new Foo[F] {
+  def apply[F[*] : Fx : Monad](): Foo[F] = new Foo[F] {
     def foo(a: Int, b: Int): F[Int] =
       for {
         n1 <- bar(a)

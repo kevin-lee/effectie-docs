@@ -10,7 +10,7 @@ title: "CanHandleError"
 It looks like this.
 
 ```scala
-trait CanHandleError[F[_]] {
+trait CanHandleError[F[*]] {
 
   def handleNonFatalWith[A, AA >: A](
       fa: => F[A]
@@ -59,7 +59,7 @@ def foo(n: Int): Int =
   else
      n
 
-def bar[F[_]: Fx: CanHandleError](n: Int): F[Int] =
+def bar[F[*]: Fx: CanHandleError](n: Int): F[Int] =
   CanHandleError[F].handleNonFatalWith(effectOf(foo(n))) {
     case NonFatal(err) =>
       pureOf(0)
@@ -92,7 +92,7 @@ object MyApp {
     else
        n
   
-  def bar[F[_]: Fx: CanHandleError](n: Int): F[Int] =
+  def bar[F[*]: Fx: CanHandleError](n: Int): F[Int] =
     CanHandleError[F].handleNonFatalWith(effectOf(foo(n))) {
       case NonFatal(err) =>
         pureOf(0)

@@ -157,11 +157,11 @@ Now, let's use Cats Effect with tagless final.
 ```scala
 import cats.effect._
 
-trait Foo[F[_]] {
+trait Foo[F[*]] {
   def get[A](a: => A): F[A]
 }
 
-class Bar[F[_]] extends Foo[F] {
+class Bar[F[*]] extends Foo[F] {
   def get[A](a: => A): F[A] =
     // How would you construct F[A]?
 }
@@ -175,7 +175,7 @@ How would you construct `F[A]`? You could probably do `Applicative[F].pure` or `
 ```scala
 import cats._
 
-class Bar[F[_]: Applicative] extends Foo[F] { // or [F[_]: Monad]
+class Bar[F[*]: Applicative] extends Foo[F] { // or [F[*]: Monad]
   def get[A](a: => A): F[A] =
     Applicative[F].pure(a) // or Monad[F].pure(a)
 }
@@ -197,11 +197,11 @@ import cats.effect._
 
 import effectie.cats._
 
-trait Foo[F[_]] {
+trait Foo[F[*]] {
   def get[A](a: => A): F[A]
 }
 
-class Bar[F[_]: Fx] extends Foo[F] {
+class Bar[F[*]: Fx] extends Foo[F] {
   def get[A](a: => A): F[A] =
     Fx[F].effectOf(a)
 }
@@ -223,11 +223,11 @@ import cats.effect._
 import effectie.cats.Effectful._
 import effectie.cats._
 
-trait Foo[F[_]] {
+trait Foo[F[*]] {
   def get[A](a: => A): F[A]
 }
 
-class Bar[F[_]: Fx] extends Foo[F] {
+class Bar[F[*]: Fx] extends Foo[F] {
   def get[A](a: => A): F[A] =
     effectOf(a) // no more Fx[F].effectOf
 }
