@@ -5,14 +5,14 @@ title: "FromFuture"
 ---
 ## FromFuture
 
-`FromFuture` is a typeclass to convert `scala.concurrent.Future` to an effect, `F[_]`. So if there are some APIs returning `Future`, it can be converted to `F[_]`.
+`FromFuture` is a typeclass to convert `scala.concurrent.Future` to an effect, `F[*]`. So if there are some APIs returning `Future`, it can be converted to `F[*]`.
 
 There are three `FromFuture` instances available.
 * `FromFuture` for `monix.eval.Task`
 * `FromFuture` for `scala.concurrent.Future`
 * `FromFuture` for `cats.Id`
 ```scala
-trait FromFuture[F[_]] {
+trait FromFuture[F[*]] {
   def toEffect[A](future: => Future[A]): F[A]
 }
 ```
@@ -39,10 +39,10 @@ object MyApp {
   def foo(n: Int)(implicit ec: ExecutionContext): Future[Int] =
     Future(n + 100)
 
-  def bar[F[_]: Fx](n: Int): F[Int] =
+  def bar[F[*]: Fx](n: Int): F[Int] =
     pureOf(n * 2)
 
-  def baz[F[_]: Monad: Fx: FromFuture](n: Int)(implicit ec: ExecutionContext): F[Int] =
+  def baz[F[*]: Monad: Fx: FromFuture](n: Int)(implicit ec: ExecutionContext): F[Int] =
     for {
       a <- FromFuture[F].toEffect(foo(n))
       b <- bar[F](a)

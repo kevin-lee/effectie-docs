@@ -26,7 +26,7 @@ To construct `F[A]` for a pure value `A`, you can use `pureOf`.
 import effectie.core._
 import effectie.syntax.all._
 
-def foo[F[_]: Fx]: F[Int] = pureOf(1)
+def foo[F[*]: Fx]: F[Int] = pureOf(1)
 ```
 
   </TabItem>
@@ -36,7 +36,7 @@ def foo[F[_]: Fx]: F[Int] = pureOf(1)
 ```scala mdoc:reset
 import effectie.core._
 
-def foo[F[_]: Fx]: F[Int] = Fx[F].pureOf(1)
+def foo[F[*]: Fx]: F[Int] = Fx[F].pureOf(1)
 ```
 
   </TabItem>
@@ -93,7 +93,7 @@ To construct `F[A]` for an operation with referential transparency, you can use 
 import effectie.core._
 import effectie.syntax.all._
 
-def foo[F[_]: Fx](): F[Unit] = effectOf(println("Hello"))
+def foo[F[*]: Fx](): F[Unit] = effectOf(println("Hello"))
 ```
 
 ```scala mdoc:nest
@@ -115,7 +115,7 @@ import effectie.instances.ce2.fx.ioFx
 ```scala mdoc:reset
 import effectie.core._
 
-def foo[F[_]: Fx](): F[Unit] = Fx[F].effectOf(println("Hello"))
+def foo[F[*]: Fx](): F[Unit] = Fx[F].effectOf(println("Hello"))
 ```
 
 ```scala mdoc:nest
@@ -182,7 +182,7 @@ e.g.)
 ```scala
 val s: String = "abc"
 pureOf[IO](s.substring(5))
-// This immediately throws a StringIndexOutOfBoundsException even though F[_] here is IO.
+// This immediately throws a StringIndexOutOfBoundsException even though F[*] here is IO.
 ```
 
 ```scala
@@ -205,8 +205,8 @@ values={[
 import effectie.core._
 import effectie.syntax.all._
 
-def foo[F[_]: Fx]: F[Int] = pureOrError(1)
-def bar[F[_]: Fx](s: String): F[String] = pureOrError(s.substring(5))
+def foo[F[*]: Fx]: F[Int] = pureOrError(1)
+def bar[F[*]: Fx](s: String): F[String] = pureOrError(s.substring(5))
 ```
 
   </TabItem>
@@ -216,8 +216,8 @@ def bar[F[_]: Fx](s: String): F[String] = pureOrError(s.substring(5))
 ```scala mdoc:reset
 import effectie.core._
 
-def foo[F[_]: Fx]: F[Int] = Fx[F].pureOrError(1)
-def bar[F[_]: Fx](s: String): F[String] = Fx[F].pureOrError(s.substring(5))
+def foo[F[*]: Fx]: F[Int] = Fx[F].pureOrError(1)
+def bar[F[*]: Fx](s: String): F[String] = Fx[F].pureOrError(s.substring(5))
 ```
 
   </TabItem>
@@ -288,9 +288,9 @@ import cats.syntax.all._
 import effectie.core._
 import effectie.syntax.all._
 
-def foo[F[_]: Fx]: F[Unit] = unitOf
+def foo[F[*]: Fx]: F[Unit] = unitOf
 
-def bar[F[_]: Fx: Monad]: F[Unit] =
+def bar[F[*]: Fx: Monad]: F[Unit] =
   effectOf(println("Hello")) *> unitOf // You can do effectOf(println("Hello")).void instead
 ```
 
@@ -304,9 +304,9 @@ import cats.syntax.all._
 
 import effectie.core._
 
-def foo[F[_]: Fx]: F[Unit] = Fx[F].unitOf
+def foo[F[*]: Fx]: F[Unit] = Fx[F].unitOf
 
-def bar[F[_]: Fx: Monad]: F[Unit] =
+def bar[F[*]: Fx: Monad]: F[Unit] =
   Fx[F].effectOf(println("Hello")) *> Fx[F].unitOf // You can do Fx[F].effectOf(println("Hello")).void instead
 ```
 
@@ -365,18 +365,18 @@ values={[
 import effectie.core._
 import effectie.syntax.all._
 
-trait Something[F[_]] {
+trait Something[F[*]] {
   def get[A](a: => A): F[A]
 }
 
 object Something {
-  def apply[F[_]: Something]: Something[F] =
+  def apply[F[*]: Something]: Something[F] =
     implicitly[Something[F]]
 
-  implicit def something[F[_]: Fx]: Something[F] =
+  implicit def something[F[*]: Fx]: Something[F] =
     new SomethingF[F]
 
-  final class SomethingF[F[_]: Fx]
+  final class SomethingF[F[*]: Fx]
     extends Something[F] {
 
     def get[A](a: => A): F[A] =
@@ -401,18 +401,18 @@ get1.unsafeRunSync()
 ```scala mdoc:reset-object:height=4
 import effectie.core._
 
-trait Something[F[_]] {
+trait Something[F[*]] {
   def get[A](a: => A): F[A]
 }
 
 object Something {
-  def apply[F[_]: Something]: Something[F] =
+  def apply[F[*]: Something]: Something[F] =
     implicitly[Something[F]]
 
-  implicit def something[F[_]: Fx]: Something[F] =
+  implicit def something[F[*]: Fx]: Something[F] =
     new SomethingF[F]
 
-  final class SomethingF[F[_]: Fx]
+  final class SomethingF[F[*]: Fx]
     extends Something[F] {
 
     def get[A](a: => A): F[A] =

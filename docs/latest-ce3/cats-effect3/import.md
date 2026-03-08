@@ -18,7 +18,7 @@ import effectie.syntax.all._
 import effectie.core._ // for Fx
 import effectie.syntax.all._ // for effectOf(), pureOf(), errorOf(), etc.
 
-def foo[F[_]: Fx](n: Int): F[int] =
+def foo[F[*]: Fx](n: Int): F[int] =
   for {
     n2 <- bar(n)
   } yield n + n2
@@ -44,13 +44,13 @@ import cats.syntax.all._
 import effectie.core._
 import effectie.syntax.all._
 
-trait Foo[F[_]] {
+trait Foo[F[*]] {
   def foo(n: Int): F[Int]
 }
 object Foo {
-  def apply[F[_]: Fx: Monad]: Foo[F] = new FooF[F]
+  def apply[F[*]: Fx: Monad]: Foo[F] = new FooF[F]
   
-  private class FooF[F[_]: Fx: Monad] extends Foo[F] {
+  private class FooF[F[*]: Fx: Monad] extends Foo[F] {
     def foo(n: Int): F[Int] = {
       for {
         n2 <- 

@@ -13,19 +13,19 @@ import cats.syntax.all._
 import effectie.monix._
 import effectie.YesNo
 
-trait Something[F[_]] {
+trait Something[F[*]] {
   def foo[A](): F[Unit]
 }
 
 object Something {
 
-  def apply[F[_]: Something]: Something[F] =
+  def apply[F[*]: Something]: Something[F] =
     implicitly[Something[F]]
 
-  implicit def something[F[_]: ConsoleEffect: Monad]: Something[F] =
+  implicit def something[F[*]: ConsoleEffect: Monad]: Something[F] =
     new SomethingF[F]
 
-  final class SomethingF[F[_]: ConsoleEffect: Monad]
+  final class SomethingF[F[*]: ConsoleEffect: Monad]
     extends Something[F] {
 
     def foo[A](): F[Unit] = for {
@@ -73,19 +73,19 @@ import effectie.monix.ConsoleEffectful._
 import effectie.monix._
 import effectie.YesNo
 
-trait Something[F[_]] {
+trait Something[F[*]] {
   def foo[A](): F[Unit]
 }
 
 object Something {
 
-  def apply[F[_]: Something]: Something[F] =
+  def apply[F[*]: Something]: Something[F] =
     implicitly[Something[F]]
 
-  implicit def something[F[_]: ConsoleEffect: Monad]: Something[F] =
+  implicit def something[F[*]: ConsoleEffect: Monad]: Something[F] =
     new SomethingF[F]
 
-  final class SomethingF[F[_]: ConsoleEffect: Monad]
+  final class SomethingF[F[*]: ConsoleEffect: Monad]
     extends Something[F] {
 
     def foo[A](): F[Unit] = for {
