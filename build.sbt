@@ -1,9 +1,5 @@
-import just.semver.{Anh, Dsv, SemVer}
-import SemVer.{Major, Minor, Patch}
-import just.semver.AdditionalInfo.PreRelease
-import kevinlee.sbt.SbtCommon.crossVersionProps
-import sbtcrossproject.CrossProject
 import extras.scala.io.syntax.color.*
+import just.semver.SemVer
 
 ThisBuild / scalaVersion := props.ProjectScalaVersion
 ThisBuild / organization := "io.kevinlee"
@@ -36,7 +32,7 @@ ThisBuild / scalafixConfig := (
     ((ThisBuild / baseDirectory).value / ".scalafix-scala2.conf").some
 )
 
-lazy val effectie = (project in file("."))
+lazy val effectieDocs = (project in file("."))
   .settings(
     name := props.RepoName,
     description := "Effect Docs",
@@ -71,8 +67,6 @@ lazy val docs = (project in file("docs-gen-tmp/docs"))
       val latestVersion = docsTools.getTheLatestTaggedVersion(logger.error(_))
       docsTools.createMdocVariables(latestVersion)
     },
-    docusaurDir := (ThisBuild / baseDirectory).value / "website",
-    docusaurBuildDir := docusaurDir.value / "build",
     mdoc := {
       implicit val logger: Logger = sLog.value
 
@@ -95,6 +89,8 @@ lazy val docs = (project in file("docs-gen-tmp/docs"))
       }
       mdoc.evaluated
     },
+    docusaurDir := (ThisBuild / baseDirectory).value / "website",
+    docusaurBuildDir := docusaurDir.value / "build",
   )
   .settings(noPublish)
 
@@ -154,7 +150,7 @@ lazy val docsV1 = (project in file("docs-gen-tmp/docs-v1"))
 lazy val docsTools = new {
 
   lazy val CmdRun = new {
-    import sys.process._
+    import sys.process.*
 
     def runAndCapture(command: Seq[String]): (Int, String, String) = {
       val out      = new StringBuilder
@@ -252,7 +248,6 @@ lazy val docsTools = new {
   }
 
   def writeVersionsArchived(websiteDir: File, latestVersion: String)(implicit logger: Logger): Unit = {
-    import sys.process._
 
     val (ghVersionExit, ghVersionOut, ghVersionErr) = CmdRun.runAndCapture(Seq("gh", "--version"))
     if (ghVersionExit != 0)
@@ -321,8 +316,8 @@ lazy val docsTools = new {
   def createMdocVariables(version: String): Map[String, String] = {
     val versionForDoc = version
     Map(
-      "VERSION"                  -> versionForDoc,
-      "SUPPORTED_SCALA_VERSIONS" -> {
+      "VERSION"                               -> versionForDoc,
+      "SUPPORTED_SCALA_VERSIONS"              -> {
         val versions = props
           .CrossScalaVersions
           .map(CrossVersion.binaryScalaVersion)
@@ -332,16 +327,16 @@ lazy val docsTools = new {
         else
           versions.mkString
       },
-    "SUPPORTED_SCALA_VERSIONS_FOR_SCALA_JS" -> {
-      val versions = props
-        .CrossScalaVersionsForScalaJsAndNative
-        .map(CrossVersion.binaryScalaVersion)
-        .map(binVer => s"`$binVer`")
-      if (versions.length > 1)
-        s"${versions.init.mkString(", ")} and ${versions.last}"
-      else
-        versions.mkString
-    },
+      "SUPPORTED_SCALA_VERSIONS_FOR_SCALA_JS" -> {
+        val versions = props
+          .CrossScalaVersionsForScalaJsAndNative
+          .map(CrossVersion.binaryScalaVersion)
+          .map(binVer => s"`$binVer`")
+        if (versions.length > 1)
+          s"${versions.init.mkString(", ")} and ${versions.last}"
+        else
+          versions.mkString
+      },
     )
   }
 
@@ -362,7 +357,7 @@ lazy val props =
     private val GitHubRepo = findRepoOrgAndName
 
     val GitHubUsername = GitHubRepo.fold("kevin-lee")(_.orgToString)
-    val RepoName       = "effectie-docs"
+    val RepoName       = GitHubRepo.fold("effectie-docs")(_.nameToString)
 
     val CodeRepoName = RepoName.stripSuffix("-docs")
 
