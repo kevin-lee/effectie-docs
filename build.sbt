@@ -362,7 +362,7 @@ lazy val props =
     val CodeRepoName = RepoName.stripSuffix("-docs")
 
     final val Scala2Versions = List(
-      "2.13.16",
+      "2.13.18",
       "2.12.18",
     )
     final val Scala2Version  = Scala2Versions.head
